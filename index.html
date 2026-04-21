@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PJe no macOS 26 — Guia Prático</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf8f4;
+    --white: #ffffff;
+    --ink: #1c1917;
+    --ink-mid: #44403c;
+    --ink-light: #78716c;
+    --ink-faint: #a8a29e;
+    --rule: #e7e5e4;
+    --rule-light: #f5f4f2;
+    --gold-light: #fef3c7;
+    --gold-mid: #d97706;
+    --gold-dark: #92400e;
+    --blue: #1e40af;
+    --blue-light: #eff6ff;
+    --blue-mid: #3b82f6;
+    --green-dark: #14532d;
+    --green-light: #f0fdf4;
+    --green-mid: #16a34a;
+    --red-dark: #7f1d1d;
+    --red-light: #fef2f2;
+    --red-mid: #dc2626;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--white);
+    padding: 64px 32px 56px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-mid);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 18px;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .header-desc {
+    font-size: 16px;
+    color: #a8a29e;
+    max-width: 520px;
+    margin: 0 auto 32px;
+    font-weight: 300;
+  }
+
+  .header-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 13px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+  }
+
+  .tag-warn { background: rgba(217,119,6,0.15); color: #fbbf24; }
+  .tag-ok   { background: rgba(22,163,74,0.15);  color: #4ade80; }
+  .tag-info { background: rgba(59,130,246,0.15); color: #93c5fd; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--white);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  nav a {
+    display: block;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-light);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* MAIN */
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 64px 32px 100px;
+  }
+
+  section {
+    margin-bottom: 72px;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 0.5s ease forwards;
+  }
+
+  section:nth-child(1) { animation-delay: 0.05s; }
+  section:nth-child(2) { animation-delay: 0.10s; }
+  section:nth-child(3) { animation-delay: 0.15s; }
+  section:nth-child(4) { animation-delay: 0.20s; }
+  section:nth-child(5) { animation-delay: 0.25s; }
+  section:nth-child(6) { animation-delay: 0.30s; }
+  section:nth-child(7) { animation-delay: 0.35s; }
+  section:nth-child(8) { animation-delay: 0.40s; }
+
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  .sec-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  p { color: var(--ink-mid); margin-bottom: 14px; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--blue-mid); }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 56px 0;
+  }
+
+  /* CALLOUTS */
+  .callout {
+    display: flex;
+    gap: 14px;
+    padding: 15px 20px;
+    border-left: 3px solid;
+    border-radius: 0 4px 4px 0;
+    margin: 20px 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .callout-warn { background: var(--gold-light);  border-color: var(--gold-mid); color: var(--gold-dark); }
+  .callout-info { background: var(--blue-light);  border-color: var(--blue-mid); color: var(--blue); }
+  .callout-ok   { background: var(--green-light); border-color: var(--green-mid); color: var(--green-dark); }
+
+  /* STEPS */
+  .steps { margin: 24px 0; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-top: none;
+    transition: background 0.15s;
+  }
+  .steps .step:first-child { border-top: 1px solid var(--rule); border-radius: 6px 6px 0 0; }
+  .steps .step:last-child  { border-radius: 0 0 6px 6px; }
+  .steps .step:only-child  { border-top: 1px solid var(--rule); border-radius: 6px; }
+  .step:hover { background: var(--rule-light); }
+
+  .step-num {
+    background: var(--rule-light);
+    border-right: 1px solid var(--rule);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-faint);
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  .step-body { padding: 16px 20px; }
+  .step-body h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .step-body p  { font-size: 14px; color: var(--ink-mid); margin: 0; line-height: 1.6; }
+  .step-body p + p { margin-top: 6px; }
+
+  /* CODE */
+  .code-wrap {
+    background: var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 14px 0;
+    position: relative;
+  }
+
+  .code-label {
+    background: #292524;
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-family: 'Source Code Pro', monospace;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #3d3835;
+  }
+
+  .copy-btn {
+    background: transparent;
+    border: 1px solid #3d3835;
+    color: var(--ink-faint);
+    font-size: 11px;
+    font-family: 'Source Code Pro', monospace;
+    padding: 3px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { border-color: #78716c; color: #d6d3d1; }
+  .copy-btn.copied { border-color: var(--green-mid); color: #4ade80; }
+
+  pre {
+    padding: 16px 20px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 13px;
+    color: #d6d3d1;
+    overflow-x: auto;
+    line-height: 1.7;
+  }
+
+  /* COMPARE */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .compare-card {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 18px 20px;
+    background: var(--white);
+  }
+
+  .compare-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+  }
+
+  .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-red   { background: var(--red-mid); }
+  .dot-green { background: var(--green-mid); }
+
+  .compare-card h3 { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .compare-card p  { font-size: 13px; color: var(--ink-light); margin: 0; line-height: 1.55; }
+
+  /* REQ GRID */
+  .req-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .req-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 18px;
+    transition: border-color 0.15s;
+  }
+  .req-card:hover { border-color: #c7bfb8; }
+
+  .req-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+  .req-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  .ri-blue  { background: var(--blue-light); }
+  .ri-gold  { background: var(--gold-light); }
+  .ri-green { background: var(--green-light); }
+  .ri-gray  { background: var(--rule-light); }
+
+  .req-card h3 { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .req-card p  { font-size: 13px; color: var(--ink-light); margin: 0 0 8px; line-height: 1.5; }
+  .req-card a  { font-size: 13px; }
+
+  /* SUMMARY */
+  .summary-box {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink);
+    border-radius: 0 0 6px 6px;
+    padding: 28px 32px;
+    margin: 24px 0;
+  }
+
+  .summary-box h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+
+  .ck { color: var(--green-mid); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--ink-faint);
+    text-align: center;
+    padding: 36px 24px 44px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  footer a { color: #78716c; }
+
+  /* RESPONSIVE */
+  @media (max-width: 580px) {
+    main { padding: 48px 20px 80px; }
+    nav a { padding: 12px 12px; font-size: 12px; }
+    .compare { grid-template-columns: 1fr; }
+    h2 { font-size: 1.35rem; }
+    .summary-box { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="eyebrow">Guia Prático · macOS 26 Tahoe</span>
+  <h1>Como usar o PJe com Certificado Digital no macOS 26</h1>
+  <p class="header-desc">O PJeOffice Pro ainda não tem suporte para o macOS 26 (Tahoe). Este guia explica como configurar o assinador Shodô como alternativa.</p>
+  <div class="header-tags">
+    <span class="tag tag-warn">⚠ PJeOffice Pro sem suporte</span>
+    <span class="tag tag-ok">✓ Shodô funciona</span>
+    <span class="tag tag-info">Token A3 físico</span>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#situacao">Situação</a>
+    <a href="#requisitos">O que instalar</a>
+    <a href="#tokenadmin">1. SafeSign</a>
+    <a href="#shodo">2. Shodô</a>
+    <a href="#driver">3. Driver</a>
+    <a href="#pje">4. PJe</a>
+    <a href="#resumo">Resumo</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="situacao">
+    <div class="sec-label">Contexto</div>
+    <h2>Por que o PJeOffice Pro não funciona?</h2>
+    <p>O <strong>macOS 26 (Tahoe)</strong>, lançado em setembro de 2025, trouxe mudanças de segurança que impedem o funcionamento do PJeOffice Pro. Até que o CNJ publique uma versão compatível, a alternativa recomendada é o <strong>Shodô</strong>, assinador digital desenvolvido pelo Conselho Superior da Justiça do Trabalho (CSJT).</p>
+
+    <div class="compare">
+      <div class="compare-card">
+        <div class="compare-header"><span class="dot dot-red"></span><h3>PJeOffice Pro</h3></div>
+        <p>Sem suporte para macOS 26. Não instala, não abre ou não assina documentos.</p>
+      </div>
+      <div class="compare-card">
+        <div class="compare-header"><span class="dot dot-green"></span><h3>Shodô</h3></div>
+        <p>Funciona no macOS 26 com configuração manual do driver do token.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠</span>
+      <span>Este guia é para certificados do tipo <strong>A3 em token físico</strong> (pen drive de segurança com certificado gravado). O Shodô <strong>não</strong> é compatível com certificados em nuvem.</span>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="requisitos">
+    <div class="sec-label">Pré-requisitos</div>
+    <h2>O que você precisa instalar</h2>
+    <p>Antes de começar, instale os quatro itens abaixo. Os links de download estão em cada cartão.</p>
+
+    <div class="req-grid">
+      <div class="req-card">
+        <div class="req-top">
+          <div class="req-icon ri-gold">☕</div>
+          <h3>Java</h3>
+        </div>
+        <p>Necessário para executar o Shodô. Baixe a versão adequada ao seu Mac.</p>
+        <a href="https://www.java.com/pt-BR/download/" target="_blank">java.com → Download</a>
+      </div>
+      <div class="req-card">
+        <div class="req-top">
+          <div class="req-icon ri-blue">🔐</div>
+          <h3>SafeSign / TokenAdmin</h3>
+        </div>
+        <p>Gerenciador do token GD. Contém o driver necessário para o Shodô.</p>
+        <a href="https://safesign.gdamericadosul.com.br/download" target="_blank">safesign.gdamericadosul.com.br</a>
+      </div>
+      <div class="req-card">
+        <div class="req-top">
+          <div class="req-icon ri-green">✍️</div>
+          <h3>Shodô</h3>
+        </div>
+        <p>Assinador digital do CSJT. Substitui o PJeOffice Pro no PJe.</p>
+        <a href="https://pje.trt15.jus.br/shodo/shodo.jar" target="_blank">Baixar shodo.jar</a>
+      </div>
+      <div class="req-card">
+        <div class="req-top">
+          <div class="req-icon ri-gray">🦊</div>
+          <h3>Mozilla Firefox</h3>
+        </div>
+        <p>Navegador homologado para uso com o Shodô no PJe.</p>
+        <a href="https://www.mozilla.org/pt-BR/firefox/new/" target="_blank">mozilla.org → Download</a>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-icon">ℹ</span>
+      <span>Para saber se seu Mac é Intel ou Apple Silicon: clique no menu <strong> (maçã) → Sobre Este Mac</strong>. Se aparecer "Chip M1 / M2 / M3 / M4 / M5", é Apple Silicon. Se aparecer "Intel Core", é Intel. Baixe o Java para o tipo correto.</span>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="tokenadmin">
+    <div class="sec-label">Passo 1 de 4</div>
+    <h2>Instalar o SafeSign e reconhecer o token</h2>
+    <p>O SafeSign é o software da fabricante GD que permite ao macOS se comunicar com o token físico. Ele instala o aplicativo <strong>TokenAdmin</strong>, onde você pode verificar se o certificado está sendo lido corretamente.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Baixe o SafeSign</h3>
+          <p>Acesse <a href="https://safesign.gdamericadosul.com.br/download" target="_blank">safesign.gdamericadosul.com.br/download</a> e baixe a versão mais recente para macOS. Mesmo que a versão listada seja mais antiga que o seu macOS, baixe assim mesmo — costuma funcionar normalmente.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Instale o TokenAdmin</h3>
+          <p>Descompacte o arquivo ZIP baixado e abra o arquivo <strong>.dmg</strong>. Concorde com os termos e arraste o ícone do <strong>tokenadmin</strong> para a pasta <strong>Aplicativos</strong>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Abra o TokenAdmin</h3>
+          <p>Acesse a pasta Aplicativos e clique duas vezes em <strong>tokenadmin</strong>. Se o macOS exibir um aviso bloqueando a abertura, segure a tecla <strong>Control</strong>, clique no ícone e selecione <strong>Abrir</strong>. Confirme na janela seguinte.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Conecte o token e verifique</h3>
+          <p>Insira o token na porta USB. O TokenAdmin deve reconhecê-lo automaticamente e listar os certificados. Confirme que o campo <strong>Status do token</strong> aparece como <strong>operacional</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-icon">ℹ</span>
+      <span>Se o token não aparecer, desconecte e reconecte na porta USB. Isso força o macOS a identificar o dispositivo novamente.</span>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="shodo">
+    <div class="sec-label">Passo 2 de 4</div>
+    <h2>Instalar e abrir o Shodô</h2>
+    <p>O Shodô é um arquivo <strong>.jar</strong> que não requer instalação formal — basta baixar e executar com o Java instalado.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Baixe o Shodô</h3>
+          <p>Acesse <a href="https://pje.trt15.jus.br/shodo/shodo.jar" target="_blank">pje.trt15.jus.br/shodo/shodo.jar</a> e salve o arquivo na pasta de sua preferência.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Execute o arquivo</h3>
+          <p>Dê dois cliques no arquivo <strong>shodo.jar</strong>. Se o macOS bloquear a abertura, segure <strong>Control</strong>, clique no arquivo e selecione <strong>Abrir</strong>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Verifique o ícone na barra de menus</h3>
+          <p>Quando o Shodô estiver ativo, um ícone aparecerá na <strong>barra de menus superior</strong> do Mac (canto superior direito, próximo ao relógio). Mantenha o Shodô em execução sempre que for usar o PJe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="driver">
+    <div class="sec-label">Passo 3 de 4</div>
+    <h2>Conectar o token ao Shodô</h2>
+    <p>O Shodô precisa ser informado sobre onde encontrar o driver do token. Esse driver já está presente dentro do SafeSign instalado no Passo 1.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Aguarde a mensagem de aviso</h3>
+          <p>Na primeira vez que o Shodô tentar acessar o token, exibirá a mensagem: <em>"Nenhum driver de leitora de smartcards conhecido foi encontrado em sua máquina."</em> Isso é esperado. Clique em <strong>Selecionar...</strong></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Informe o caminho completo do driver</h3>
+          <p>Com a janela de seleção de arquivo aberta, pressione simultaneamente <strong>⌘ Cmd + Shift + G</strong>. Um campo de texto aparecerá. Cole o caminho abaixo, clique em <strong>Ir</strong>, depois em <strong>OK</strong> e <strong>OK</strong> novamente para confirmar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-wrap" id="c1">
+      <div class="code-label">
+        <span>Caminho completo do driver</span>
+        <button class="copy-btn" onclick="doCopy('c1',this)">copiar</button>
+      </div>
+      <pre>/Applications/TokenAdmin.app/Contents/Frameworks/libaetpkss.dylib</pre>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Teste a assinatura</h3>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Teste a assinatura</h3>
+          <p>Clique com o botão direito (ou Control + clique) no ícone do Shodô na barra de menus → <strong>Status</strong>. Na página que abrir no Firefox, clique em <strong>Teste de Assinatura</strong>, escreva qualquer texto e clique em <strong>Assinar</strong>. O Shodô pedirá o <strong>PIN</strong> do seu token.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-ok">
+      <span class="callout-icon">✓</span>
+      <span>Se o texto aparecer embaralhado após clicar em Assinar, o Shodô está funcionando corretamente e o token está configurado.</span>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="pje">
+    <div class="sec-label">Passo 4 de 4</div>
+    <h2>Habilitar o certificado no PJe</h2>
+    <p>Mesmo com o Shodô configurado, é necessário habilitar o certificado dentro do próprio sistema do PJe na primeira utilização — e reconectar o token para que o macOS o identifique corretamente.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Acesse o PJe no Firefox</h3>
+          <p>Abra o Mozilla Firefox e acesse o endereço do PJe do seu tribunal. Exemplos: <a href="https://pje.tjsp.jus.br" target="_blank">pje.tjsp.jus.br</a> (TJSP), <a href="https://pje1g.trf3.jus.br" target="_blank">pje1g.trf3.jus.br</a> (TRF3). Consulte o site do seu tribunal para o endereço correto.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Selecione o modo Shodô</h3>
+          <p>Na tela de login do PJe, clique em <strong>Modo de Operação</strong> (ou similar) e selecione <strong>Shodô</strong> como assinador.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Clique em "Certificado Digital"</h3>
+          <p>Na tela de acesso, clique no botão <strong>Certificado Digital</strong> (e não em CPF/Senha). O Shodô abrirá uma janela solicitando o PIN do token.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Habilite o certificado</h3>
+          <p>O PJe pode exibir uma tela pedindo para <strong>habilitar o certificado</strong>. Confirme a ação clicando em habilitar ou aceitar.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Reconecte o token</h3>
+          <p>Após habilitar o certificado, <strong>remova o token da porta USB e insira-o novamente</strong>. Isso faz com que o macOS reconheça o dispositivo na sessão atual. O acesso ao PJe estará disponível na sequência.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="resumo">
+    <div class="sec-label">Resumo</div>
+    <h2>Checklist completo</h2>
+    <p>Tudo que precisa estar feito para usar o PJe com token físico no macOS 26.</p>
+
+    <div class="summary-box">
+      <h3>Configuração concluída quando todos os itens estiverem marcados</h3>
+      <ul class="checklist">
+        <li><span class="ck">✓</span> Java instalado (versão adequada para Intel ou Apple Silicon)</li>
+        <li><span class="ck">✓</span> SafeSign (TokenAdmin) instalado a partir de <a href="https://safesign.gdamericadosul.com.br/download" target="_blank">safesign.gdamericadosul.com.br/download</a></li>
+        <li><span class="ck">✓</span> Token conectado e reconhecido no TokenAdmin com status "operacional"</li>
+        <li><span class="ck">✓</span> Shodô baixado de <a href="https://pje.trt15.jus.br/shodo/shodo.jar" target="_blank">pje.trt15.jus.br/shodo/shodo.jar</a> e em execução</li>
+        <li><span class="ck">✓</span> Driver <strong>libaetpkss.dylib</strong> selecionado no Shodô, localizado em <code style="font-family:'Source Code Pro',monospace;font-size:13px;background:var(--rule-light);padding:1px 5px;border-radius:3px;">/Applications/TokenAdmin.app/Contents/Frameworks/</code></li>
+        <li><span class="ck">✓</span> Certificado habilitado dentro do PJe na primeira sessão</li>
+        <li><span class="ck">✓</span> Token desconectado e reconectado após habilitar o certificado</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-icon">ℹ</span>
+      <span>Se em sessões futuras o token não for reconhecido, o primeiro passo é sempre <strong>desconectar e reconectar o token</strong> na porta USB — isso resolve na maioria dos casos.</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Guia elaborado com base em experiência prática com macOS 26 Tahoe · Token GD StarSign · Shodô</p>
+  <p style="margin-top:6px;font-size:12px;">Este guia não possui vínculo oficial com o CNJ, CSJT ou qualquer tribunal.</p>
+</footer>
+
+<script>
+function doCopy(id, btn) {
+  const pre = document.querySelector('#' + id + ' pre');
+  if (!pre) return;
+  navigator.clipboard.writeText(pre.innerText.trim()).then(() => {
+    btn.textContent = '✓ copiado';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'copiar'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
